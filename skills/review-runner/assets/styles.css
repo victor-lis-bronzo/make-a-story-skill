@@ -134,7 +134,8 @@ dialog.rr-dlg::backdrop { background: color-mix(in srgb, var(--color-text) 45%, 
 
 /* ==== Layout: sidebar à esquerda + uma coluna de leitura ==== */
 .l1 { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: 100vh; }
-.l1-side { background: var(--color-surface); border-right: 1px solid var(--color-border); min-height: 0; position: relative; }
+.l1-side { background: var(--color-surface); border-right: 1px solid var(--color-border); min-height: 0; position: relative; overflow: hidden; }
+.l1-side > #side { height: 100%; } /* altura definida: sem ela .rr-side cresce com o conteúdo e a lista não rola */
 .l1-body { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .l1-top { display: flex; align-items: center; gap: 12px; padding: 10px 24px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
 .l1-crumb { color: var(--color-text-muted); font-size: 13px; }
