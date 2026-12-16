@@ -1,5 +1,5 @@
 {
   "name": "make-a-story",
-  "version": "0.2.0",
-  "description": "Grill-me, but every question comes with a short story told from your user's point of view."
+  "version": "0.3.0",
+  "description": "Grill-me with stories, plus a review runner for issues: stories for the plan, a test page for the result."
 }

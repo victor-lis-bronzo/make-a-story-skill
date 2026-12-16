@@ -1,10 +1,10 @@
 {
   "name": "make-a-story",
-  "version": "0.2.0",
-  "description": "Grill-me, but every question comes with a short story told from your user's point of view.",
+  "version": "0.3.0",
+  "description": "Grill-me with stories, plus a review runner for issues: stories for the plan, a test page for the result.",
   "author": { "name": "victor-lis-bronzo" },
   "homepage": "https://github.com/victor-lis-bronzo/make-a-story-skill",
   "repository": "https://github.com/victor-lis-bronzo/make-a-story-skill",
   "license": "MIT",
-  "keywords": ["grill", "interview", "story", "planning", "skill"]
+  "keywords": ["grill", "interview", "story", "planning", "review", "qa", "skill"]
 }

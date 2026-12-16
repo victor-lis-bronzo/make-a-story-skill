@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <script src="runner.js"></script>
+</head>
+<body>
+  <div class="l1">
+    <aside class="l1-side" data-t-aria="sideAria">
+      <div id="side"></div>
+    </aside>
+
+    <div class="l1-body">
+      <header class="l1-top">
+        <div class="rr-brand"><span class="rr-brand__dot" id="brand-dot" aria-hidden="true"></span><span id="brand"></span></div>
+        <span class="l1-crumb"><span data-t="review"></span> · <span id="crumb"></span></span>
+        <span class="l1-sp"></span>
+        <span class="l1-saved" data-t="saved"></span>
+        <button type="button" class="rr-btn rr-btn--icon" data-act="theme" data-t-aria="themeAria" id="theme"></button>
+        <button type="button" class="rr-btn rr-btn--primary" data-act="export" id="exp"></button>
+      </header>
+
+      <main class="l1-main" id="main" data-t-aria="mainAria">
+        <div class="l1-col">
+          <div id="head"></div>
+          <section class="rr-card">
+            <h2 data-t="secExplain"></h2>
+            <div id="explain"></div>
+          </section>
+          <section class="rr-card">
+            <h2 data-t="secSteps"></h2>
+            <div id="steps"></div>
+          </section>
+          <section class="rr-card">
+            <h2 data-t="secResult"></h2>
+            <div class="l1-verdict"><span class="rr-hint" data-t="verdictLbl"></span><span id="verdict"></span></div>
+            <div id="notes"></div>
+            <div id="shots"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="l1-foot">
+        <div class="l1-grp">
+          <button type="button" class="rr-btn" data-act="prev" data-t="prev"></button>
+          <button type="button" class="rr-btn" data-act="next" data-t="next"></button>
+        </div>
+        <span class="rr-hint" data-t="shortcuts"></span>
+      </footer>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
