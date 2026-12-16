@@ -2,7 +2,7 @@
 
 > Grill-me, but every question comes with a story.
 
-`make-a-story` is a pair of agent skills for **Claude Code** and **Google Antigravity (`agy`)**. It runs a relentless grilling session on your plan, like Matt Pocock's [`/grill-me`](https://github.com/mattpocock/skills), but every question arrives with a short story told from your **user's** point of view: named recurring characters, concrete numbers, the moment the decision actually bites. You stop answering abstract trade-offs and start answering "what happens to Ana on Monday morning?".
+`make-a-story` is a set of agent skills for **Claude Code** and **Google Antigravity (`agy`)**. It runs a relentless grilling session on your plan, like Matt Pocock's [`/grill-me`](https://github.com/mattpocock/skills), but every question arrives with a short story told from your **user's** point of view: named recurring characters, concrete numbers, the moment the decision actually bites. You stop answering abstract trade-offs and start answering "what happens to Ana on Monday morning?".
 
 It also works on its own: point `/make-a-story` at an issue, a spec or the current conversation and you get one story, before → after, told by the same kind of named cast, plus the open questions the story exposed. Read it, share it, or hand those questions straight to `/grill-with-stories`.
 
@@ -13,7 +13,11 @@ It also works on its own: point `/make-a-story` at an issue, a spec or the curre
 
 /make-a-story #142                  # one before → after story for an issue
 /make-a-story docs/spec.md --out    # same, and saves it to .make-a-story/
+
+/review-runner #138-#145            # a review page for a range of issues
 ```
+
+And for the other end of the work, `/review-runner` turns issues you are about to review into a [test page](#review-runner): a sidebar of issues, a step-by-step test script for each, notes and pasted screenshots, and a report you hand back to Claude.
 
 ## What a question looks like
 
@@ -40,7 +44,7 @@ A full session lives in [`examples/bakery-preorders-session.md`](examples/bakery
 >
 > Already using Matt's Claude Code plugin (`claude plugin install mattpocock-skills@claude-plugins-official`)? That covers it.
 
-`make-a-story` on its own has no dependencies.
+`make-a-story` and `review-runner` on their own have no dependencies.
 
 ## Install
 
@@ -49,7 +53,7 @@ Pick one.
 ### 1. `npx skills` (Claude Code + Antigravity in one go)
 
 ```bash
-npx skills add victor-lis-bronzo/make-a-story-skill --skill grill-with-stories --skill make-a-story -g -a claude-code -a antigravity-cli -y
+npx skills add victor-lis-bronzo/make-a-story-skill --skill grill-with-stories --skill make-a-story --skill review-runner -g -a claude-code -a antigravity-cli -y
 ```
 
 Drop `-g` to install into the current project instead. Add `-a antigravity` for the Antigravity IDE, or `--copy` to copy files rather than symlink.
@@ -61,7 +65,7 @@ claude plugin marketplace add victor-lis-bronzo/make-a-story-skill
 claude plugin install make-a-story@make-a-story-skill
 ```
 
-Plugin skills are namespaced: invoke as `/make-a-story:grill-with-stories` and `/make-a-story:make-a-story`.
+Plugin skills are namespaced: invoke as `/make-a-story:grill-with-stories`, `/make-a-story:make-a-story` and `/make-a-story:review-runner`.
 
 ### 3. Antigravity plugin
 
@@ -94,18 +98,18 @@ git clone https://github.com/victor-lis-bronzo/make-a-story-skill; cd make-a-sto
 ./scripts/install.sh --uninstall
 ```
 
-Both scripts install the two skills and warn if they can't find `grilling`.
+Both scripts install the three skills and warn if they can't find `grilling`.
 
 ### Manual
 
-Copy both `skills/grill-with-stories/` and `skills/make-a-story/` to:
+Copy `skills/grill-with-stories/`, `skills/make-a-story/` and `skills/review-runner/` to:
 
 | Where | Claude Code | Antigravity |
 |---|---|---|
-| Global | `~/.claude/skills/grill-with-stories`, `~/.claude/skills/make-a-story` | `~/.gemini/config/skills/grill-with-stories`, `~/.gemini/config/skills/make-a-story` |
-| Project | `.claude/skills/grill-with-stories`, `.claude/skills/make-a-story` | `.agents/skills/grill-with-stories`, `.agents/skills/make-a-story` |
+| Global | `~/.claude/skills/<name>` | `~/.gemini/config/skills/<name>` |
+| Project | `.claude/skills/<name>` | `.agents/skills/<name>` |
 
-Manual, script and `npx skills` installs invoke as plain `/grill-with-stories` and `/make-a-story`.
+Manual, script and `npx skills` installs invoke as plain `/grill-with-stories`, `/make-a-story` and `/review-runner`.
 
 ## Usage
 
@@ -156,6 +160,29 @@ A trimmed example:
 > 2. Does a split order pay once, or is the Sunday part charged at pickup?
 
 The full output lives in [`skills/make-a-story/references/example-standalone.md`](skills/make-a-story/references/example-standalone.md).
+
+## Review runner
+
+`/review-runner` is for the moment after the code is written: someone has to try the issues and say whether they work. It generates one self-contained HTML page (open it from disk, no server) from GitHub issues.
+
+```
+/review-runner #138-#145                 # a range
+/review-runner #138 #142 #150            # specific issues
+/review-runner --project 3               # a whole GitHub Project, in its order
+/review-runner --milestone "Sprint 14"   # or --label qa
+/review-runner backlog                   # every open issue
+```
+
+| Where | What you get |
+|---|---|
+| **Left** | The issues of the run, with status, steps done, search and a status filter. |
+| **Right, top** | A plain-language explanation (today and after), the acceptance criteria and a link to the issue on GitHub. |
+| **Right, middle** | A numbered test script. Each step has an action and an expected result; mark it passed, failed or skipped and add a note. |
+| **Right, bottom** | The result for the issue (approved, rejected, blocked), your observations and screenshots: paste with `Ctrl+V`, drag in files, or pick ones you already have. |
+
+Progress saves itself in the browser, so you can close the page and come back. When you finish, the export button downloads a `.zip` with `report.md` and `prints/`. Give it to Claude: it reads the report and the screenshots and works on the failed and blocked issues.
+
+The page is a fixed template, `skills/review-runner/assets/`. Only `data.js` (the issues, explanation and test steps Claude writes from the issue and the code) and `tokens.css` (the colors of the app being reviewed, light and dark) change on each run. The interface and the report follow the language of the issues (Portuguese or English). It only reads from GitHub: it never comments on or edits an issue. Details are in [`skills/review-runner/SKILL.md`](skills/review-runner/SKILL.md). Add `.review-runner/` to your `.gitignore`.
 
 ## How it works
 

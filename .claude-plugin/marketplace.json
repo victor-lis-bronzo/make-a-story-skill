@@ -1,12 +1,12 @@
 {
   "name": "make-a-story-skill",
-  "description": "Skills that turn grilling questions into short stories told from your user's point of view.",
+  "description": "Skills that turn grilling questions into short stories, and issues into a review page.",
   "owner": { "name": "victor-lis-bronzo" },
   "plugins": [
     {
       "name": "make-a-story",
       "source": "./",
-      "description": "Grill-me, but every question comes with a short story told from your user's point of view."
+      "description": "Grill-me with stories, plus a review runner for issues: stories for the plan, a test page for the result."
     }
   ]
 }

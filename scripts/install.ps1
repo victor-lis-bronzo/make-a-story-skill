@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Install the grill-with-stories and make-a-story skills into Claude Code and/or Antigravity skill folders.
+  Install the grill-with-stories, make-a-story and review-runner skills into Claude Code and/or Antigravity skill folders.
 .PARAMETER Claude    Install for Claude Code.
 .PARAMETER Agy       Install for Antigravity (agy).
 .PARAMETER Project   Install into this project directory instead of globally.
@@ -12,7 +12,7 @@ param([switch]$Claude, [switch]$Agy, [string]$Project, [switch]$Link, [switch]$U
 $ErrorActionPreference = 'Stop'
 
 $root  = (Resolve-Path (Join-Path $PSScriptRoot '..\skills')).Path
-$names = @('grill-with-stories', 'make-a-story')
+$names = @('grill-with-stories', 'make-a-story', 'review-runner')
 if (-not $Claude -and -not $Agy) { $Claude = $true; $Agy = $true }
 
 $targets = @()

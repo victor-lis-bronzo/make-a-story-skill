@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Install the grill-with-stories and make-a-story skills by copying (or symlinking) them into agent skill folders.
+# Install the grill-with-stories, make-a-story and review-runner skills by copying (or symlinking) them into agent skill folders.
 # Usage: scripts/install.sh [--claude] [--agy] [--project <dir>] [--link] [--uninstall]
 # With no target flag, installs globally for both Claude Code and Antigravity. Needs mattpocock/skills `grilling`.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../skills" && pwd)"
-NAMES=("grill-with-stories" "make-a-story")
+NAMES=("grill-with-stories" "make-a-story" "review-runner")
 CLAUDE=0; AGY=0; LINK=0; UNINSTALL=0; PROJECT=""
 
 while [ $# -gt 0 ]; do

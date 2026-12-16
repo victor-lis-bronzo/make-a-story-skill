@@ -1,0 +1,39 @@
+/* tokens.css: bloco regenerado a cada execução a partir da aplicação analisada. Mantenha estes nomes. */
+/* Exemplo: padaria fictícia (Crumb & Co). Troque pelos valores reais do app. */
+:root {
+  --color-bg: #f7f1e7;
+  --color-surface: #fffdf9;
+  --color-surface-2: #f0e8da;
+  --color-border: #e2d6c3;
+  --color-text: #2b2118;
+  --color-text-muted: #75644f;
+  --color-primary: #b4531f;
+  --color-primary-contrast: #fffaf3;
+  --color-success: #3f7d4e;
+  --color-warning: #a8691a;
+  --color-danger: #b3372c;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgb(60 40 20 / 0.08);
+  --shadow-md: 0 8px 24px rgb(60 40 20 / 0.12);
+  --space-unit: 8px;
+}
+:root[data-theme="dark"] {
+  --color-bg: #17120e;
+  --color-surface: #211a14;
+  --color-surface-2: #2b221a;
+  --color-border: #3d3226;
+  --color-text: #f2e8da;
+  --color-text-muted: #ad9c84;
+  --color-primary: #e58f55;
+  --color-primary-contrast: #1d120a;
+  --color-success: #72c184;
+  --color-warning: #e3b258;
+  --color-danger: #f08678;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
